@@ -1,9 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
-
 package teams
 
 import (
@@ -29,4 +23,3 @@ func stopTmuxTeammate(paneName string) {
 	exec.Command("tmux", "send-keys", "-t", paneName, "C-c", "").Run()
 	exec.Command("tmux", "kill-window", "-t", paneName).Run()
 }
-

@@ -1,9 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
-
 package tools
 
 const BashDescription = `Execute a shell command and return stdout and stderr.
@@ -72,5 +66,3 @@ Usage notes:
 - Search from "." or a specific path, never from "/".
 - Use this instead of grep or rg commands via Bash.
 - Automatically skips .git, node_modules, __pycache__, and similar directories.`
-
-
