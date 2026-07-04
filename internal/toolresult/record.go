@@ -80,4 +80,3 @@ func LoadRecords(sessionDir string) ([]Record, error) {
 	}
 	return out, nil
 }
-

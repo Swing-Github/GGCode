@@ -43,4 +43,3 @@ func (s *Store) Save(tasks []*Task) error {
 	}
 	return os.WriteFile(s.path, data, 0o644)
 }
-

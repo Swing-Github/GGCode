@@ -69,4 +69,3 @@ func TestGlobPlainPatternStillWorks(t *testing.T) {
 		t.Errorf("plain pattern should still match base names, got:\n%s", res.Output)
 	}
 }
-

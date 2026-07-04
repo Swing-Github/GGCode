@@ -46,4 +46,3 @@ func Reconstruct(
 	}
 	return state
 }
-

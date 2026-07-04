@@ -87,11 +87,11 @@ type BashTool struct {
 	SandboxConfig sandbox.Config  // 沙箱的路径和网络权限配置
 }
 
-func (t *BashTool) Name() string            { return "Bash" }
+func (t *BashTool) Name() string { return "Bash" }
 
-func (t *BashTool) Description() string     { return BashDescription }
+func (t *BashTool) Description() string { return BashDescription }
 
-func (t *BashTool) Category() ToolCategory  { return CategoryCommand }
+func (t *BashTool) Category() ToolCategory { return CategoryCommand }
 
 func (t *BashTool) Schema() map[string]any {
 	return map[string]any{

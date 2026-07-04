@@ -29,4 +29,3 @@ func TestBuildWorktreeNotice(t *testing.T) {
 		t.Fatal("notice should tell agent to re-read files")
 	}
 }
-

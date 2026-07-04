@@ -71,4 +71,3 @@ func FlattenSlug(slug string) string {
 func WorktreeBranchName(slug string) string {
 	return "worktree-" + FlattenSlug(slug)
 }
-

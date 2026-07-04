@@ -47,4 +47,3 @@ func (s *ContentReplacementState) Clone() *ContentReplacementState {
 	}
 	return out
 }
-

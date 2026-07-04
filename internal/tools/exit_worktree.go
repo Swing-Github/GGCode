@@ -14,7 +14,7 @@ type ExitWorktreeTool struct {
 	RepoRoot string // injected by TUI at startup
 }
 
-func (t *ExitWorktreeTool) Name() string           { return "ExitWorktree" }
+func (t *ExitWorktreeTool) Name() string { return "ExitWorktree" }
 
 func (t *ExitWorktreeTool) Category() ToolCategory { return CategoryCommand }
 

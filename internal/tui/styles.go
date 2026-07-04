@@ -98,4 +98,3 @@ var (
 	normalItemStyle = lipgloss.NewStyle().
 			Foreground(mutedText)
 )
-

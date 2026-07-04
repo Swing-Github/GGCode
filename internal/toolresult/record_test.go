@@ -51,4 +51,3 @@ func TestLoadRecordsMissingFile(t *testing.T) {
 		t.Fatalf("expected nil records on missing file, got %v", loaded)
 	}
 }
-

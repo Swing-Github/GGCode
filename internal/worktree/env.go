@@ -48,4 +48,3 @@ func runGit(ctx context.Context, dir string, args ...string) (stdout, stderr str
 	// Process failed to start (git not on PATH, dir doesn't exist, etc.).
 	return stdout, stderr, -1
 }
-

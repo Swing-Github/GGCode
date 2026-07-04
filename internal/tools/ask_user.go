@@ -38,7 +38,7 @@ type AskUserRequest struct {
 
 func (t *AskUserQuestionTool) ShouldDefer() bool { return false }
 
-func (t *AskUserQuestionTool) Name() string        { return "AskUserQuestion" }
+func (t *AskUserQuestionTool) Name() string { return "AskUserQuestion" }
 
 func (t *AskUserQuestionTool) Description() string {
 	return `Ask the user a question with structured multiple-choice options. Use this to:

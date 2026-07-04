@@ -53,11 +53,11 @@ const (
 )
 
 type chatMessage struct {
-	role           string
-	content        string
-	toolGroup      []toolBlockInfo
-	subAgentBlock  *subAgentBlock
-	expanded       bool
+	role          string
+	content       string
+	toolGroup     []toolBlockInfo
+	subAgentBlock *subAgentBlock
+	expanded      bool
 }
 
 type subAgentBlock struct {
@@ -128,11 +128,11 @@ type Model struct {
 
 	conversation *conversation.Manager
 
-	chatMessages  []chatMessage
-	toolBlocks    []toolBlockInfo
-	streamBuf     string
-	agentCh       <-chan agent.AgentEvent
-	cancelStream  context.CancelFunc
+	chatMessages []chatMessage
+	toolBlocks   []toolBlockInfo
+	streamBuf    string
+	agentCh      <-chan agent.AgentEvent
+	cancelStream context.CancelFunc
 
 	totalInput  int
 	totalOutput int
@@ -143,19 +143,19 @@ type Model struct {
 	permRespCh   chan<- agent.PermissionResponse
 	permCursor   int
 
-	cmdRegistry    *commands.Registry
-	slashMenuOpen  bool
-	slashMatches   []*commands.Command
-	slashCursor    int
+	cmdRegistry   *commands.Registry
+	slashMenuOpen bool
+	slashMatches  []*commands.Command
+	slashCursor   int
 
-	userScrolled   bool
-	committedUpTo  int
-	bannerPrinted  bool
+	userScrolled  bool
+	committedUpTo int
+	bannerPrinted bool
 
-	atMenuOpen  bool
-	atMatches   []string
-	atCursor    int
-	atPrefix    string
+	atMenuOpen bool
+	atMatches  []string
+	atCursor   int
+	atPrefix   string
 
 	spinner       spinner.Model
 	thinking      bool
@@ -206,15 +206,15 @@ type Model struct {
 	askUserAnswered    map[int]string
 	askUserOnSubmit    bool
 	askUserSubmitIdx   int
-	skillCatalog *skills.Catalog
-	taskMgr      *agents.TaskManager
-	todoList     *todo.TaskList
-	memoryMgr       *memory.Manager
-	memoryExtractor *extractor.Extractor
-	teamMgr         *teams.TeamManager
+	skillCatalog       *skills.Catalog
+	taskMgr            *agents.TaskManager
+	todoList           *todo.TaskList
+	memoryMgr          *memory.Manager
+	memoryExtractor    *extractor.Extractor
+	teamMgr            *teams.TeamManager
 
-	sandboxDialog bool              // 沙箱模式选择对话框是否打开
-	sandboxCursor int               // 当前选中的沙箱模式索引
+	sandboxDialog bool                 // 沙箱模式选择对话框是否打开
+	sandboxCursor int                  // 当前选中的沙箱模式索引
 	sandboxCfg    config.SandboxConfig // 配置文件中的沙箱设置
 
 	resumeSessions  []session.SessionInfo
@@ -257,16 +257,16 @@ func New(providers []config.ProviderConfig, mcpConfigs []config.MCPServerConfig,
 	}
 
 	m := Model{
-		providers:    providers,
-		mcpConfigs:   mcpConfigs,
-		hookConfigs:  hookConfigs,
-		sandboxCfg:   sCfg,
-		state:        stateProviderSelect,
-		textarea:     ta,
-		conversation: conversation.NewManager(),
-		registry:     reg,
-		defaultTools: dt,
-		cmdRegistry:  commands.CreateDefaultRegistry(),
+		providers:          providers,
+		mcpConfigs:         mcpConfigs,
+		hookConfigs:        hookConfigs,
+		sandboxCfg:         sCfg,
+		state:              stateProviderSelect,
+		textarea:           ta,
+		conversation:       conversation.NewManager(),
+		registry:           reg,
+		defaultTools:       dt,
+		cmdRegistry:        commands.CreateDefaultRegistry(),
 		spinner:            sp,
 		askUserCh:          askCh,
 		subAgentProgressCh: subProgressCh,
@@ -1374,7 +1374,7 @@ func (m Model) handleChat(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 				atIdx := strings.LastIndex(text, "@")
 				if atIdx >= 0 {
 					m.textarea.Reset()
-	m.textarea.SetHeight(1)
+					m.textarea.SetHeight(1)
 					m.textarea.InsertString(text[:atIdx] + "@" + selected + " ")
 				}
 				m.atMenuOpen = false
@@ -1409,7 +1409,7 @@ func (m Model) handleChat(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 				m.slashMatches = nil
 				m.slashCursor = 0
 				m.textarea.Reset()
-	m.textarea.SetHeight(1)
+				m.textarea.SetHeight(1)
 				return m.executeCommand(selected.Name, "")
 			}
 			return m, nil
@@ -1422,7 +1422,7 @@ func (m Model) handleChat(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			if m.slashCursor < len(m.slashMatches) {
 				selected := m.slashMatches[m.slashCursor]
 				m.textarea.Reset()
-	m.textarea.SetHeight(1)
+				m.textarea.SetHeight(1)
 				m.textarea.InsertString("/" + selected.Name + " ")
 				m.slashMenuOpen = false
 				m.slashMatches = nil
@@ -1461,7 +1461,7 @@ func (m Model) handleChat(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		if strings.HasPrefix(text, "/") {
 			name, args := commands.Parse(text)
 			m.textarea.Reset()
-	m.textarea.SetHeight(1)
+			m.textarea.SetHeight(1)
 			m.slashMenuOpen = false
 			m.slashMatches = nil
 			m.slashCursor = 0
@@ -2951,8 +2951,8 @@ func (m Model) handleAgentEvent(ev agent.AgentEvent) (tea.Model, tea.Cmd) {
 			// Visible tools: show each as individual line
 			for _, tb := range visibleTools {
 				m.chatMessages = append(m.chatMessages, chatMessage{
-					role:    "tool_visible",
-					content: renderToolBlockText(tb),
+					role:      "tool_visible",
+					content:   renderToolBlockText(tb),
 					toolGroup: []toolBlockInfo{tb},
 				})
 			}
@@ -3489,7 +3489,7 @@ func (m Model) renderChatContent() string {
 				}
 			} else {
 				summary := renderToolGroupSummary(msg.toolGroup)
-				sb.WriteString(toolDoneStyle.Render("  "+summary))
+				sb.WriteString(toolDoneStyle.Render("  " + summary))
 				sb.WriteString(lipgloss.NewStyle().Foreground(dimText).Render("  (ctrl+o to expand)"))
 				sb.WriteString("\n")
 			}
@@ -4347,7 +4347,7 @@ func (m *Model) historyUp() {
 	if m.historyIndex < len(m.historyEntries) {
 		m.historyIndex++
 		m.textarea.Reset()
-	m.textarea.SetHeight(1)
+		m.textarea.SetHeight(1)
 		m.textarea.SetValue(m.historyEntries[len(m.historyEntries)-m.historyIndex])
 	}
 }

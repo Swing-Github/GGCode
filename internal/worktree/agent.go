@@ -68,4 +68,3 @@ func RemoveAgentWorktree(ctx context.Context, worktreePath, worktreeBranch, gitR
 	}
 	return true
 }
-

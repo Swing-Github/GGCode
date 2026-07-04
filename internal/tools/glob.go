@@ -11,11 +11,11 @@ import (
 
 type GlobTool struct{}
 
-func (t *GlobTool) Name() string            { return "Glob" }
+func (t *GlobTool) Name() string { return "Glob" }
 
-func (t *GlobTool) Description() string     { return GlobDescription }
+func (t *GlobTool) Description() string { return GlobDescription }
 
-func (t *GlobTool) Category() ToolCategory  { return CategoryRead }
+func (t *GlobTool) Category() ToolCategory { return CategoryRead }
 
 func (t *GlobTool) Schema() map[string]any {
 	return map[string]any{

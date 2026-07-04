@@ -14,11 +14,11 @@ type WriteFileTool struct {
 	FileStateCache *FileStateCache
 }
 
-func (t *WriteFileTool) Name() string            { return "WriteFile" }
+func (t *WriteFileTool) Name() string { return "WriteFile" }
 
-func (t *WriteFileTool) Description() string     { return WriteFileDescription }
+func (t *WriteFileTool) Description() string { return WriteFileDescription }
 
-func (t *WriteFileTool) Category() ToolCategory  { return CategoryWrite }
+func (t *WriteFileTool) Category() ToolCategory { return CategoryWrite }
 
 func (t *WriteFileTool) Schema() map[string]any {
 	return map[string]any{

@@ -11,10 +11,10 @@ type ReadFileTool struct {
 	FileStateCache *FileStateCache
 }
 
-func (t *ReadFileTool) Name() string            { return "ReadFile" }
-func (t *ReadFileTool) Description() string     { return ReadFileDescription }
+func (t *ReadFileTool) Name() string        { return "ReadFile" }
+func (t *ReadFileTool) Description() string { return ReadFileDescription }
 
-func (t *ReadFileTool) Category() ToolCategory  { return CategoryRead }
+func (t *ReadFileTool) Category() ToolCategory { return CategoryRead }
 
 func (t *ReadFileTool) Schema() map[string]any {
 	return map[string]any{

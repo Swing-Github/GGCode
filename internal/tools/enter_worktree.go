@@ -15,7 +15,7 @@ type EnterWorktreeTool struct {
 	RepoRoot  string // injected by TUI at startup
 }
 
-func (t *EnterWorktreeTool) Name() string           { return "EnterWorktree" }
+func (t *EnterWorktreeTool) Name() string { return "EnterWorktree" }
 
 func (t *EnterWorktreeTool) Category() ToolCategory { return CategoryCommand }
 

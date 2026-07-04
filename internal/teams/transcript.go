@@ -10,10 +10,10 @@ import (
 
 // transcriptEntry 是序列化到磁盘的单条对话记录。
 type transcriptEntry struct {
-	Role        string                   `json:"role"`
-	Content     string                   `json:"content,omitempty"`
-	ToolUses    []transcriptToolUse      `json:"tool_uses,omitempty"`
-	ToolResults []transcriptToolResult   `json:"tool_results,omitempty"`
+	Role        string                 `json:"role"`
+	Content     string                 `json:"content,omitempty"`
+	ToolUses    []transcriptToolUse    `json:"tool_uses,omitempty"`
+	ToolResults []transcriptToolResult `json:"tool_results,omitempty"`
 }
 
 type transcriptToolUse struct {

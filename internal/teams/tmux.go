@@ -24,4 +24,3 @@ func stopTmuxTeammate(paneName string) {
 	exec.Command("tmux", "send-keys", "-t", paneName, "C-c", "").Run()
 	exec.Command("tmux", "kill-window", "-t", paneName).Run()
 }
-

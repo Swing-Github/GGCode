@@ -67,5 +67,3 @@ Usage notes:
 - Search from "." or a specific path, never from "/".
 - Use this instead of grep or rg commands via Bash.
 - Automatically skips .git, node_modules, __pycache__, and similar directories.`
-
-

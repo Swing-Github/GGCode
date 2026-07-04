@@ -13,11 +13,11 @@ import (
 
 type GrepTool struct{}
 
-func (t *GrepTool) Name() string            { return "Grep" }
+func (t *GrepTool) Name() string { return "Grep" }
 
-func (t *GrepTool) Description() string     { return GrepDescription }
+func (t *GrepTool) Description() string { return GrepDescription }
 
-func (t *GrepTool) Category() ToolCategory  { return CategoryRead }
+func (t *GrepTool) Category() ToolCategory { return CategoryRead }
 
 func (t *GrepTool) Schema() map[string]any {
 	return map[string]any{

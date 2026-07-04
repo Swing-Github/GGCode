@@ -14,11 +14,11 @@ type EditFileTool struct {
 	FileStateCache *FileStateCache
 }
 
-func (t *EditFileTool) Name() string            { return "EditFile" }
+func (t *EditFileTool) Name() string { return "EditFile" }
 
-func (t *EditFileTool) Description() string     { return EditFileDescription }
+func (t *EditFileTool) Description() string { return EditFileDescription }
 
-func (t *EditFileTool) Category() ToolCategory  { return CategoryWrite }
+func (t *EditFileTool) Category() ToolCategory { return CategoryWrite }
 
 func (t *EditFileTool) Schema() map[string]any {
 	return map[string]any{

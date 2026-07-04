@@ -35,4 +35,3 @@ func TestCloneIndependent(t *testing.T) {
 		t.Fatal("clone preview_a not preserved")
 	}
 }
-

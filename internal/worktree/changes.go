@@ -69,4 +69,3 @@ func CountWorktreeChanges(ctx context.Context, worktreePath, originalHeadCommit 
 		Commits:      commits,
 	}
 }
-

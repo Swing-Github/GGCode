@@ -116,4 +116,3 @@ var spinnerVerbs = []string{
 func randomVerb() string {
 	return spinnerVerbs[rand.Intn(len(spinnerVerbs))]
 }
-
