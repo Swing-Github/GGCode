@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package memory
 
 import (
@@ -15,28 +10,28 @@ import (
 const AutoMemEntrypointName = "MEMORY.md"
 
 // GetAutoMemPath returns the auto-memory directory path for the given
-// project root. Shape: <projectRoot>/.mewcode/memory/
+// project root. Shape: <projectRoot>/.GGCode/memory/
 //
 // The trailing separator is preserved so prefix-based path matching (e.g.,
 // sandbox `HasPrefix` checks) work correctly without falsely matching
 // `…/memoryxyz`.
 //
-// MewCode colocates memory with other project-local state under .mewcode/
+// GGCode colocates memory with other project-local state under .GGCode/
 // so records show up in the IDE and editors can open them directly.
 //
 // Resolution order:
-//  1. MEWCODE_REMOTE_MEMORY_DIR env var — used as-is (escape hatch for
+//  1. GGCODE_REMOTE_MEMORY_DIR env var — used as-is (escape hatch for
 //     CI/container scenarios where memory should live elsewhere)
-//  2. <projectRoot>/.mewcode/memory
+//  2. <projectRoot>/.GGCode/memory
 func GetAutoMemPath(projectRoot string) string {
-	if override := os.Getenv("MEWCODE_REMOTE_MEMORY_DIR"); override != "" {
+	if override := os.Getenv("GGCODE_REMOTE_MEMORY_DIR"); override != "" {
 		return strings.TrimRight(override, string(filepath.Separator)) + string(filepath.Separator)
 	}
 	abs, err := filepath.Abs(projectRoot)
 	if err != nil {
 		abs = projectRoot
 	}
-	return filepath.Join(abs, ".mewcode", "memory") + string(filepath.Separator)
+	return filepath.Join(abs, ".GGCode", "memory") + string(filepath.Separator)
 }
 
 // GetAutoMemEntrypoint returns the path to the MEMORY.md inside the
@@ -68,7 +63,7 @@ func IsAutoMemPath(absolutePath, projectRoot string) bool {
 }
 
 // GetUserAutoMemPath returns the user-level auto-memory directory:
-// ~/.mewcode/memory/. Used for type=user / type=feedback memories that
+// ~/.GGCode/memory/. Used for type=user / type=feedback memories that
 // follow the human across projects (e.g. coding preferences). Returns ""
 // if the home directory cannot be resolved.
 //
@@ -78,10 +73,10 @@ func GetUserAutoMemPath() string {
 	if err != nil || home == "" {
 		return ""
 	}
-	return filepath.Join(home, ".mewcode", "memory") + string(filepath.Separator)
+	return filepath.Join(home, ".GGCode", "memory") + string(filepath.Separator)
 }
 
-// GetUserAutoMemEntrypoint returns the path to ~/.mewcode/memory/MEMORY.md.
+// GetUserAutoMemEntrypoint returns the path to ~/.GGCode/memory/MEMORY.md.
 func GetUserAutoMemEntrypoint() string {
 	dir := GetUserAutoMemPath()
 	if dir == "" {

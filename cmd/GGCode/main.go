@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 package main
 
@@ -12,10 +7,10 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
-	"mewcode/internal/config"
-	"mewcode/internal/hooks"
-	"mewcode/internal/remote"
-	"mewcode/internal/tui"
+	"GGCode/internal/config"
+	"GGCode/internal/hooks"
+	"GGCode/internal/remote"
+	"GGCode/internal/tui"
 )
 
 func main() {

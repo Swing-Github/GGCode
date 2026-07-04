@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 package worktree
 
@@ -12,7 +7,7 @@ import (
 )
 
 func TestBuildWorktreeNotice(t *testing.T) {
-	notice := BuildWorktreeNotice("/home/user/project", "/home/user/project/.mewcode/worktrees/agent-a1234567")
+	notice := BuildWorktreeNotice("/home/user/project", "/home/user/project/.GGCode/worktrees/agent-a1234567")
 
 	// Must contain both paths
 	if !strings.Contains(notice, "/home/user/project") {

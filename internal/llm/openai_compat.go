@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package llm
 
 import (
@@ -13,8 +8,8 @@ import (
 	"os"
 	"time"
 
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
+	"GGCode/internal/config"
+	"GGCode/internal/conversation"
 
 	"github.com/openai/openai-go"
 	"github.com/openai/openai-go/option"
@@ -34,7 +29,7 @@ func newOpenAICompatClient(cfg *config.ProviderConfig, systemPrompt string) (*op
 	apiKey := cfg.ResolveAPIKey()
 	if apiKey == "" {
 		return nil, &AuthenticationError{
-			Message: "OpenAI-compatible API key not found. Set it in .mewcode/config.yaml or via OPENAI_API_KEY env var.",
+			Message: "OpenAI-compatible API key not found. Set it in .GGCode/config.yaml or via OPENAI_API_KEY env var.",
 		}
 	}
 
@@ -42,7 +37,7 @@ func newOpenAICompatClient(cfg *config.ProviderConfig, systemPrompt string) (*op
 		option.WithAPIKey(apiKey),
 		option.WithBaseURL(cfg.BaseURL),
 	}
-	if os.Getenv("MEWCODE_LLM_DEBUG") != "" {
+	if os.Getenv("GGCODE_LLM_DEBUG") != "" {
 		opts = append(opts, option.WithDebugLog(log.New(os.Stderr, "[llm] ", log.LstdFlags)))
 	}
 	client := openai.NewClient(opts...)

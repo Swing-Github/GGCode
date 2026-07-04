@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package worktree
 
 import (
@@ -21,14 +16,14 @@ func TestCopySettingsLocal(t *testing.T) {
 	copySettingsLocal(repo, wt)
 
 	// Create settings file
-	srcDir := filepath.Join(repo, ".mewcode")
+	srcDir := filepath.Join(repo, ".GGCode")
 	os.MkdirAll(srcDir, 0o755)
 	srcFile := filepath.Join(srcDir, "settings.local.json")
 	os.WriteFile(srcFile, []byte(`{"key":"value"}`), 0o644)
 
 	copySettingsLocal(repo, wt)
 
-	dst := filepath.Join(wt, ".mewcode", "settings.local.json")
+	dst := filepath.Join(wt, ".GGCode", "settings.local.json")
 	data, err := os.ReadFile(dst)
 	if err != nil {
 		t.Fatalf("settings not copied: %v", err)

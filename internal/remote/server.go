@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package remote
 
 import (
@@ -19,27 +14,27 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/agents"
-	"mewcode/internal/commands"
-	"mewcode/internal/compact"
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
-	"mewcode/internal/filehistory"
-	"mewcode/internal/hooks"
-	"mewcode/internal/llm"
-	"mewcode/internal/mcp"
-	"mewcode/internal/memory"
-	extractor "mewcode/internal/memory/extractor"
-	"mewcode/internal/permissions"
-	"mewcode/internal/planfile"
-	"mewcode/internal/prompt"
-	"mewcode/internal/session"
-	"mewcode/internal/skills"
-	"mewcode/internal/teams"
-	"mewcode/internal/todo"
-	"mewcode/internal/tools"
-	"mewcode/internal/worktree"
+	"GGCode/internal/agent"
+	"GGCode/internal/agents"
+	"GGCode/internal/commands"
+	"GGCode/internal/compact"
+	"GGCode/internal/config"
+	"GGCode/internal/conversation"
+	"GGCode/internal/filehistory"
+	"GGCode/internal/hooks"
+	"GGCode/internal/llm"
+	"GGCode/internal/mcp"
+	"GGCode/internal/memory"
+	extractor "GGCode/internal/memory/extractor"
+	"GGCode/internal/permissions"
+	"GGCode/internal/planfile"
+	"GGCode/internal/prompt"
+	"GGCode/internal/session"
+	"GGCode/internal/skills"
+	"GGCode/internal/teams"
+	"GGCode/internal/todo"
+	"GGCode/internal/tools"
+	"GGCode/internal/worktree"
 )
 
 // 下行消息（Server → Web UI）
@@ -273,7 +268,7 @@ func (s *Server) initAgent() error {
 	ag.Checker = permissions.NewChecker(
 		permissions.NewPathSandbox(wd, sandboxAllow...),
 		&permissions.RuleEngine{
-			LocalPath: filepath.Join(wd, ".mewcode", "permissions.local.yaml"),
+			LocalPath: filepath.Join(wd, ".GGCode", "permissions.local.yaml"),
 		},
 		permissions.ModeDefault,
 	)
@@ -949,7 +944,7 @@ func (s *Server) ToolRegistry() *tools.Registry {
 
 func loadCustomInstructions(wd string) string {
 	paths := []string{
-		filepath.Join(wd, ".mewcode", "instructions.md"),
+		filepath.Join(wd, ".GGCode", "instructions.md"),
 		filepath.Join(wd, "CLAUDE.md"),
 	}
 	var parts []string
@@ -970,7 +965,7 @@ func buildSkillSection(catalog *skills.Catalog, wd string) string {
 	if len(metas) == 0 {
 		return ""
 	}
-	skillsDir := filepath.Join(wd, ".mewcode", "skills")
+	skillsDir := filepath.Join(wd, ".GGCode", "skills")
 	var sb strings.Builder
 	sb.WriteString("## Available Skills\n\n")
 	sb.WriteString(fmt.Sprintf("Skills are installed at: %s\n", skillsDir))

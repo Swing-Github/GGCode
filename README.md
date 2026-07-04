@@ -21,7 +21,7 @@ GGCode 是一个运行在终端中的 AI 编程助手，支持 **Anthropic Claud
 
 ### 1. 配置 Provider
 
-编辑 `.mewcode/config.yaml` 文件：
+编辑 `.ggcode/config.yaml` 文件：
 
 ```yaml
 providers:
@@ -44,7 +44,7 @@ export ANTHROPIC_API_KEY="your-api-key"
 ### 2. 运行
 
 ```bash
-go run ./cmd/mewcode
+go run ./cmd/GGCode
 ```
 
 多 Provider 时可选择需要的模型启动。单个 Provider 会自动进入聊天界面。
@@ -69,7 +69,7 @@ go run ./cmd/mewcode
 启动 Web UI 服务：
 
 ```bash
-go run ./cmd/mewcode --remote
+go run ./cmd/GGCode --remote
 ```
 
 默认监听 `:18888`，通过浏览器访问。
@@ -78,6 +78,6 @@ go run ./cmd/mewcode --remote
 
 配置文件加载顺序（后加载覆盖前者）：
 
-1. `~/.mewcode/config.yaml`
-2. `.mewcode/config.yaml`
-3. `.mewcode/config.local.yaml`
+1. `~/.ggcode/config.yaml`
+2. `.ggcode/config.yaml`
+3. `.ggcode/config.local.yaml`

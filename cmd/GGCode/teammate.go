@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 package main
 
@@ -14,12 +9,12 @@ import (
 	"strings"
 	"syscall"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/teams"
-	"mewcode/internal/tools"
+	"GGCode/internal/agent"
+	"GGCode/internal/config"
+	"GGCode/internal/conversation"
+	"GGCode/internal/llm"
+	"GGCode/internal/teams"
+	"GGCode/internal/tools"
 )
 
 // teammateArgs holds the values parsed off the CLI when this process is
@@ -36,7 +31,7 @@ type teammateArgs struct {
 //
 // Format produced by teams.BuildTeammateCLI:
 //
-//	mewcode --teammate --team-name <t> --agent-name <n>
+//	GGCode --teammate --team-name <t> --agent-name <n>
 //
 // The parsing is intentionally minimal: only the three flags this
 // worker needs are recognised, and they must come as separate tokens.

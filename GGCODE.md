@@ -1,4 +1,4 @@
-# MewCode 项目
+# GGCode 项目
 
 ## 技术栈
 - Go

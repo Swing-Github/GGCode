@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package mcp
 
 import (
@@ -18,7 +13,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"mewcode/internal/tools"
+	"GGCode/internal/tools"
 )
 
 var nonAlphanumeric = regexp.MustCompile(`[^a-zA-Z0-9_]`)
@@ -85,7 +80,7 @@ func NewClient(config ServerConfig) *Client {
 }
 
 func (c *Client) Connect(ctx context.Context) error {
-	impl := &mcp.Implementation{Name: "mewcode", Version: "0.1.0"}
+	impl := &mcp.Implementation{Name: "GGCode", Version: "0.1.0"}
 	c.sdkClient = mcp.NewClient(impl, nil)
 
 	var transport mcp.Transport

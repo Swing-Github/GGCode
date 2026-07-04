@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 package worktree
 
@@ -32,7 +27,7 @@ func TestCreateAgentWorktree(t *testing.T) {
 		t.Fatalf("CreateAgentWorktree failed: %v", err)
 	}
 
-	expectedPath := filepath.Join(repo, ".mewcode", "worktrees", "agent-a1234567")
+	expectedPath := filepath.Join(repo, ".GGCode", "worktrees", "agent-a1234567")
 	if result.WorktreePath != expectedPath {
 		t.Fatalf("expected path %q, got %q", expectedPath, result.WorktreePath)
 	}

@@ -1,4 +1,4 @@
-module mewcode
+module GGCode
 
 go 1.25.0
 

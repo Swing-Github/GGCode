@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package conversation
 
 import (
@@ -112,7 +107,7 @@ func (m *Manager) InjectLongTermMemory(instructions, memories string) {
 	}
 	var sections []string
 	if instructions != "" {
-		sections = append(sections, "# mewcodeMd\nCodebase and user instructions are shown below. Be sure to adhere to these instructions. IMPORTANT: These instructions OVERRIDE any default behavior and you MUST follow them exactly as written.\n\n"+instructions)
+		sections = append(sections, "# GGCodeMd\nCodebase and user instructions are shown below. Be sure to adhere to these instructions. IMPORTANT: These instructions OVERRIDE any default behavior and you MUST follow them exactly as written.\n\n"+instructions)
 	}
 	if memories != "" {
 		sections = append(sections, "# autoMemory\n"+memories)

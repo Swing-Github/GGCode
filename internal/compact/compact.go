@@ -1,9 +1,4 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
-// Package compact implements MewCode's Layer 2 context management:
+// Package compact implements GGCode's Layer 2 context management:
 // an LLM-driven full-conversation summary, gated by token ratio (default
 // >80% of context window). Replaces the entire conversation with a summary
 // message + a continuation acknowledgement. Also reachable via ForceCompact
@@ -20,9 +15,9 @@ import (
 	"fmt"
 	"strings"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/session"
+	"GGCode/internal/conversation"
+	"GGCode/internal/llm"
+	"GGCode/internal/session"
 )
 
 const (

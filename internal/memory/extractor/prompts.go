@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 // Package extractor implements the background memory extraction subagent.
 //
@@ -17,10 +12,10 @@ import (
 	"fmt"
 	"strings"
 
-	"mewcode/internal/memory"
+	"GGCode/internal/memory"
 )
 
-// Tool names used in the extraction prompt. Match MewCode's tool registry (capitalized, no
+// Tool names used in the extraction prompt. Match GGCode's tool registry (capitalized, no
 // underscores) — these strings are baked into prompts so the model issues calls that the registry
 // recognizes.
 const (

@@ -1,15 +1,10 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 package agents
 
 import (
 	"strings"
 
-	"mewcode/internal/tools"
+	"GGCode/internal/tools"
 )
 
 // AllAgentDisallowedTools Every sub-agent (built-in or custom) is blocked from using these tools,
@@ -91,7 +86,7 @@ func FilterToolsForAgent(reg *tools.Registry, allowedTools, disallowedTools []st
 // disallowedTools — definition-level blacklist 6. Agent definition tools — definition-level
 // whitelist intersection ("*" disables this).
 //
-// isCustom: agent loaded from .mewcode/agents/, not a built-in. isInProcessTeammate: spawned via
+// isCustom: agent loaded from .GGCode/agents/, not a built-in. isInProcessTeammate: spawned via
 // TeamCreate / SpawnTeammate in ch15.
 func FilterToolsForAgentEx(reg *tools.Registry, allowedTools, disallowedTools []string, isAsync, isCustom, isInProcessTeammate bool) *tools.Registry {
 	disallowed := make(map[string]bool, len(disallowedTools))

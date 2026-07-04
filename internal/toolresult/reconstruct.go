@@ -1,12 +1,7 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 package toolresult
 
-import "mewcode/internal/conversation"
+import "GGCode/internal/conversation"
 
 // Reconstruct rebuilds state from a transcript: seed SeenIDs with every
 // candidate tool_use_id present in messages (anything visible at this point

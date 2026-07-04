@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package agent
 
 import (
@@ -14,16 +9,16 @@ import (
 	"strings"
 	"time"
 
-	"mewcode/internal/compact"
-	"mewcode/internal/conversation"
-	"mewcode/internal/filehistory"
-	"mewcode/internal/hooks"
-	"mewcode/internal/llm"
-	"mewcode/internal/permissions"
-	"mewcode/internal/planfile"
-	"mewcode/internal/prompt"
-	"mewcode/internal/toolresult"
-	"mewcode/internal/tools"
+	"GGCode/internal/compact"
+	"GGCode/internal/conversation"
+	"GGCode/internal/filehistory"
+	"GGCode/internal/hooks"
+	"GGCode/internal/llm"
+	"GGCode/internal/permissions"
+	"GGCode/internal/planfile"
+	"GGCode/internal/prompt"
+	"GGCode/internal/toolresult"
+	"GGCode/internal/tools"
 )
 
 const (

@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package commands
 
 import (
@@ -234,7 +229,7 @@ func CreateDefaultRegistry() *Registry {
 		Type:        TypeLocal,
 		Handler: func(ctx *Context) string {
 			var sb strings.Builder
-			sb.WriteString("MewCode Status\n")
+			sb.WriteString("GGCode Status\n")
 			sb.WriteString("──────────────\n")
 			sb.WriteString(fmt.Sprintf("  Mode:      %s\n", ctx.PermissionMode()))
 			input, output := ctx.TokenCount()
@@ -361,7 +356,7 @@ func CreateDefaultRegistry() *Registry {
 			}
 			skills := ctx.SkillList()
 			if len(skills) == 0 {
-				return "No skills installed.\n\nAdd skills to .mewcode/skills/<skill-name>/SKILL.md"
+				return "No skills installed.\n\nAdd skills to .GGCode/skills/<skill-name>/SKILL.md"
 			}
 			var sb strings.Builder
 			sb.WriteString(fmt.Sprintf("Available skills (%d):\n\n", len(skills)))

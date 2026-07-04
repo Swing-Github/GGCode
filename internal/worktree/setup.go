@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package worktree
 
 import (
@@ -29,10 +24,10 @@ func performPostCreationSetup(ctx context.Context, repoRoot, worktreePath string
 	CopyWorktreeIncludeFiles(ctx, repoRoot, worktreePath)
 }
 
-// copySettingsLocal copies .mewcode/settings.local.json from the main repo to the worktree. This
+// copySettingsLocal copies .GGCode/settings.local.json from the main repo to the worktree. This
 // propagates local settings (which may contain secrets).
 func copySettingsLocal(repoRoot, worktreePath string) {
-	relPath := filepath.Join(".mewcode", "settings.local.json")
+	relPath := filepath.Join(".GGCode", "settings.local.json")
 	src := filepath.Join(repoRoot, relPath)
 	dst := filepath.Join(worktreePath, relPath)
 

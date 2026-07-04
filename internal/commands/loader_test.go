@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package commands
 
 import (
@@ -130,8 +125,8 @@ body
 
 func TestLoadUserCommandsMergesAndOverrides(t *testing.T) {
 	work := t.TempDir()
-	mewProj := filepath.Join(work, ".mewcode", "commands")
-	mustWrite(t, filepath.Join(mewProj, "shared.md"), `from mewcode`)
+	mewProj := filepath.Join(work, ".GGCode", "commands")
+	mustWrite(t, filepath.Join(mewProj, "shared.md"), `from GGCode`)
 	mustWrite(t, filepath.Join(mewProj, "only-mew.md"), `mew only`)
 
 	cmds := LoadUserCommands(work)
@@ -139,8 +134,8 @@ func TestLoadUserCommandsMergesAndOverrides(t *testing.T) {
 	for _, c := range cmds {
 		names[c.Name] = c.Handler(&Context{})
 	}
-	if !strings.Contains(names["shared"], "from mewcode") {
-		t.Errorf("expected 'from mewcode'; got %q", names["shared"])
+	if !strings.Contains(names["shared"], "from GGCode") {
+		t.Errorf("expected 'from GGCode'; got %q", names["shared"])
 	}
 	if !strings.Contains(names["only-mew"], "mew only") {
 		t.Errorf("only-mew lost: %v", names)

@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package agents
 
 import (
@@ -12,11 +7,11 @@ import (
 	"sync"
 	"time"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/permissions"
-	"mewcode/internal/tools"
+	"GGCode/internal/agent"
+	"GGCode/internal/conversation"
+	"GGCode/internal/llm"
+	"GGCode/internal/permissions"
+	"GGCode/internal/tools"
 )
 
 type TaskStatus string
@@ -209,8 +204,8 @@ type SubAgentSpec struct {
 	// InitialPrompt is prepended to the first user turn.
 	InitialPrompt string
 
-	// OmitMewcodeMd drops the MEWCODE.md hierarchy from this agent's userContext.
-	OmitMewcodeMd bool
+	// OmitGGCodeMd drops the GGCODE.md hierarchy from this agent's userContext.
+	OmitGGCodeMd bool
 
 	// Skills are skill names to preload when the sub-agent starts.
 	Skills []string

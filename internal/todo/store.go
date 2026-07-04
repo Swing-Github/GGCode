@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 package todo
 
@@ -18,7 +13,7 @@ type Store struct {
 
 func NewStore(dir, listID string) *Store {
 	return &Store{
-		path: filepath.Join(dir, ".mewcode", "tasks", listID+".json"),
+		path: filepath.Join(dir, ".GGCode", "tasks", listID+".json"),
 	}
 }
 

@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package memory
 
 import (
@@ -25,11 +20,11 @@ type InstructionSource struct {
 // LoadInstructions discovers and concatenates project & user instruction files.
 //
 // Discovery order (each later layer is appended later, so model attention prioritises it):
-//  1. User global: ~/.mewcode/MEWCODE.md, ~/.mewcode/AGENTS.md
-//  2. Project: walk from git root down to workDir, picking up MEWCODE.md
+//  1. User global: ~/.GGCode/GGCODE.md, ~/.GGCode/AGENTS.md
+//  2. Project: walk from git root down to workDir, picking up GGCODE.md
 //     and AGENTS.md in each directory (so the file closest to cwd wins)
-//  3. workDir/.mewcode/INSTRUCTIONS.md (legacy)
-//  4. workDir/MEWCODE.local.md (private local override)
+//  3. workDir/.GGCode/INSTRUCTIONS.md (legacy)
+//  4. workDir/GGCODE.local.md (private local override)
 //
 // @-include directives:
 //   - @./relative/path, @~/home/path, or @/absolute/path
@@ -66,15 +61,15 @@ func DiscoverInstructions(workDir string) []InstructionSource {
 	}
 
 	if home, err := os.UserHomeDir(); err == nil {
-		add(&sources, seen, filepath.Join(home, ".mewcode", "MEWCODE.md"), projectRoot)
-		add(&sources, seen, filepath.Join(home, ".mewcode", "AGENTS.md"), projectRoot)
+		add(&sources, seen, filepath.Join(home, ".GGCode", "GGCODE.md"), projectRoot)
+		add(&sources, seen, filepath.Join(home, ".GGCode", "AGENTS.md"), projectRoot)
 	}
 	for _, dir := range projectInstructionDirs(workDir) {
-		add(&sources, seen, filepath.Join(dir, "MEWCODE.md"), projectRoot)
+		add(&sources, seen, filepath.Join(dir, "GGCODE.md"), projectRoot)
 		add(&sources, seen, filepath.Join(dir, "AGENTS.md"), projectRoot)
 	}
-	add(&sources, seen, filepath.Join(workDir, ".mewcode", "INSTRUCTIONS.md"), projectRoot)
-	add(&sources, seen, filepath.Join(workDir, "MEWCODE.local.md"), projectRoot)
+	add(&sources, seen, filepath.Join(workDir, ".GGCode", "INSTRUCTIONS.md"), projectRoot)
+	add(&sources, seen, filepath.Join(workDir, "GGCODE.local.md"), projectRoot)
 	return sources
 }
 
@@ -139,7 +134,7 @@ func expandIncludes(content, baseDir, projectRoot string, seen map[string]bool, 
 }
 
 // isIncludeAllowed 检查 @include 解析后的绝对路径是否在允许范围内。
-// 允许范围：项目目录（projectRoot）及其子目录，以及用户 home 目录下的 .mewcode/。
+// 允许范围：项目目录（projectRoot）及其子目录，以及用户 home 目录下的 .GGCode/。
 // 这可以防止通过 @../../etc/passwd 等路径逃逸到任意位置。
 func isIncludeAllowed(absPath, projectRoot string) bool {
 	// 项目目录内的路径始终允许
@@ -149,10 +144,10 @@ func isIncludeAllowed(absPath, projectRoot string) bool {
 	if absPath == projectRoot {
 		return true
 	}
-	// 用户 home 下的 .mewcode/ 目录也允许（全局指令文件的 include）
+	// 用户 home 下的 .GGCode/ 目录也允许（全局指令文件的 include）
 	if home, err := os.UserHomeDir(); err == nil {
-		mewcodeDir := filepath.Join(home, ".mewcode")
-		if strings.HasPrefix(absPath, mewcodeDir+string(filepath.Separator)) {
+		GGCodeDir := filepath.Join(home, ".GGCode")
+		if strings.HasPrefix(absPath, GGCodeDir+string(filepath.Separator)) {
 			return true
 		}
 	}

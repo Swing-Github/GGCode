@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package memory
 
 import (
@@ -16,12 +11,12 @@ func TestLoadInstructionsBasic(t *testing.T) {
 	dir := t.TempDir()
 	mustInitGit(t, dir)
 
-	mustWrite(t, filepath.Join(dir, "MEWCODE.md"), "root mewcode rules")
+	mustWrite(t, filepath.Join(dir, "GGCODE.md"), "root GGCode rules")
 	mustWrite(t, filepath.Join(dir, "AGENTS.md"), "root agents rules")
-	mustWrite(t, filepath.Join(dir, ".mewcode", "INSTRUCTIONS.md"), "legacy instructions")
+	mustWrite(t, filepath.Join(dir, ".GGCode", "INSTRUCTIONS.md"), "legacy instructions")
 
 	out := LoadInstructions(dir)
-	for _, want := range []string{"root mewcode rules", "root agents rules", "legacy instructions"} {
+	for _, want := range []string{"root GGCode rules", "root agents rules", "legacy instructions"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %q in output:\n%s", want, out)
 		}
@@ -35,8 +30,8 @@ func TestLoadInstructionsWalksUp(t *testing.T) {
 	if err := os.MkdirAll(sub, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	mustWrite(t, filepath.Join(root, "MEWCODE.md"), "from root")
-	mustWrite(t, filepath.Join(sub, "MEWCODE.md"), "from leaf")
+	mustWrite(t, filepath.Join(root, "GGCODE.md"), "from root")
+	mustWrite(t, filepath.Join(sub, "GGCODE.md"), "from leaf")
 
 	out := LoadInstructions(sub)
 	rootIdx := strings.Index(out, "from root")
@@ -54,7 +49,7 @@ func TestExpandIncludesResolvesRelative(t *testing.T) {
 	mustInitGit(t, dir)
 
 	mustWrite(t, filepath.Join(dir, "rules", "style.md"), "style rule")
-	mustWrite(t, filepath.Join(dir, "MEWCODE.md"), "header\n@./rules/style.md\nfooter\n")
+	mustWrite(t, filepath.Join(dir, "GGCODE.md"), "header\n@./rules/style.md\nfooter\n")
 
 	out := LoadInstructions(dir)
 	if !strings.Contains(out, "style rule") {
@@ -71,7 +66,7 @@ func TestExpandIncludesIgnoresCycles(t *testing.T) {
 
 	mustWrite(t, filepath.Join(dir, "a.md"), "from a\n@./b.md\n")
 	mustWrite(t, filepath.Join(dir, "b.md"), "from b\n@./a.md\n")
-	mustWrite(t, filepath.Join(dir, "MEWCODE.md"), "@./a.md\n")
+	mustWrite(t, filepath.Join(dir, "GGCODE.md"), "@./a.md\n")
 
 	out := LoadInstructions(dir)
 	if strings.Count(out, "from a") != 1 || strings.Count(out, "from b") != 1 {
@@ -84,7 +79,7 @@ func TestExpandIncludesSkipsInsideCodeFences(t *testing.T) {
 	mustInitGit(t, dir)
 
 	mustWrite(t, filepath.Join(dir, "skipped.md"), "should not appear")
-	mustWrite(t, filepath.Join(dir, "MEWCODE.md"), "```\n@./skipped.md\n```\n")
+	mustWrite(t, filepath.Join(dir, "GGCODE.md"), "```\n@./skipped.md\n```\n")
 
 	out := LoadInstructions(dir)
 	if strings.Contains(out, "should not appear") {

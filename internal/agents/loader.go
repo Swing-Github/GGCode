@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package agents
 
 import (
@@ -36,13 +31,13 @@ func NewAgentLoader(workDir string) *AgentLoader {
 }
 
 // getBuiltinSpecs Verification is feature-gated upstream (`feature('VERIFICATION_AGENT') && `);
-// locally that's a MEWCODE_VERIFICATION_AGENT env var.
+// locally that's a GGCODE_VERIFICATION_AGENT env var.
 func getBuiltinSpecs() map[string]SubAgentSpec {
 	result := make(map[string]SubAgentSpec, len(BuiltinSpecs)+1)
 	for name, spec := range BuiltinSpecs {
 		result[name] = spec
 	}
-	if os.Getenv("MEWCODE_VERIFICATION_AGENT") == "true" {
+	if os.Getenv("GGCODE_VERIFICATION_AGENT") == "true" {
 		result[VerificationAgentType] = verificationSpec
 	}
 	return result
@@ -65,11 +60,11 @@ func (l *AgentLoader) LoadAll() error {
 
 	home, _ := os.UserHomeDir()
 	if home != "" {
-		l.loadDir(filepath.Join(home, ".mewcode", "agents"), "user")
+		l.loadDir(filepath.Join(home, ".GGCode", "agents"), "user")
 	}
 
 	if l.workDir != "" {
-		l.loadDir(filepath.Join(l.workDir, ".mewcode", "agents"), "project")
+		l.loadDir(filepath.Join(l.workDir, ".GGCode", "agents"), "project")
 	}
 
 	return nil
@@ -90,7 +85,7 @@ func (l *AgentLoader) loadDir(dir, source string) {
 			msg := fmt.Sprintf("%s: %v", path, err)
 			l.FailedFiles = append(l.FailedFiles, msg)
 			if l.ErrorWriter != nil {
-				fmt.Fprintf(l.ErrorWriter, "[mewcode] agent definition skipped — %s\n", msg)
+				fmt.Fprintf(l.ErrorWriter, "[GGCode] agent definition skipped — %s\n", msg)
 			}
 			continue
 		}

@@ -1,15 +1,10 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package skills
 
 import (
 	"context"
 	"fmt"
 
-	"mewcode/internal/tools"
+	"GGCode/internal/tools"
 )
 
 // InstallSkillTool lets the model install a new Skill on demand from a
@@ -21,7 +16,7 @@ import (
 type InstallSkillTool struct {
 	Catalog     *Catalog
 	OnInstalled func(name string)
-	// InstallRoot overrides ~/.mewcode/skills for tests. Empty = derive
+	// InstallRoot overrides ~/.GGCode/skills for tests. Empty = derive
 	// from UserSkillsRoot at call time.
 	InstallRoot string
 }
@@ -32,7 +27,7 @@ func (t *InstallSkillTool) Category() tools.ToolCategory { return tools.Category
 
 func (t *InstallSkillTool) Description() string {
 	return "Download and install a Skill from a URL into the user-global skills directory " +
-		"(~/.mewcode/skills/). Supports skills.sh URLs (https://www.skills.sh/<owner>/<repo>/<name>), " +
+		"(~/.GGCode/skills/). Supports skills.sh URLs (https://www.skills.sh/<owner>/<repo>/<name>), " +
 		"GitHub tree URLs (https://github.com/<owner>/<repo>/tree/<ref>/<path>), and raw " +
 		"SKILL.md URLs. After install the Skill becomes available via /<name> and LoadSkill. " +
 		"Call this when the user pastes a Skill URL and asks to install it."

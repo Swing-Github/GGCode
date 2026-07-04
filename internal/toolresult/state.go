@@ -1,10 +1,5 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
 
-
-// Package toolresult implements MewCode's Design-B tool-result budget:
+// Package toolresult implements GGCode's Design-B tool-result budget:
 // every replacement decision is recorded in ContentReplacementState and
 // applied to a freshly-built *conversation.Manager so the input conversation
 // is never mutated. State across turns is what makes the model-visible

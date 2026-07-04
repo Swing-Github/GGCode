@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package toolresult
 
 import (
@@ -12,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"mewcode/internal/conversation"
+	"GGCode/internal/conversation"
 )
 
 // Budget thresholds. Values match the ch08 spec; ContentReplacementState
@@ -33,7 +28,7 @@ const (
 	MessageAggregateLimit = 200000
 
 	// SpillSubdir lives under the agent's workdir.
-	SpillSubdir = ".mewcode/tool_results"
+	SpillSubdir = ".GGCode/tool_results"
 )
 
 const (

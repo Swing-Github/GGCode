@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package teams
 
 import (
@@ -15,14 +10,14 @@ import (
 )
 
 // TestMain points every teams test at a throwaway mailbox root so
-// running the suite doesn't litter the repo with .mewcode/teams/
+// running the suite doesn't litter the repo with .GGCode/teams/
 // directories.
 func TestMain(m *testing.M) {
-	tmp, err := os.MkdirTemp("", "mewcode-teams-test-")
+	tmp, err := os.MkdirTemp("", "GGCode-teams-test-")
 	if err != nil {
 		panic(err)
 	}
-	_ = os.Setenv("MEWCODE_TEAMS_DIR", filepath.Join(tmp, "teams"))
+	_ = os.Setenv("GGCODE_TEAMS_DIR", filepath.Join(tmp, "teams"))
 	code := m.Run()
 	_ = os.RemoveAll(tmp)
 	os.Exit(code)

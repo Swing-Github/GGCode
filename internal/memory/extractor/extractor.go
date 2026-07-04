@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 // Package extractor implements the background memory extraction subagent.
 //
 // The TS file uses a closure-scoped state pattern (initExtractMemories returns nothing, but mutates
@@ -23,13 +18,13 @@ import (
 	"sync"
 	"time"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/agents"
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/memory"
-	"mewcode/internal/permissions"
-	"mewcode/internal/tools"
+	"GGCode/internal/agent"
+	"GGCode/internal/agents"
+	"GGCode/internal/conversation"
+	"GGCode/internal/llm"
+	"GGCode/internal/memory"
+	"GGCode/internal/permissions"
+	"GGCode/internal/tools"
 )
 
 // Deps holds the external collaborators an Extractor needs. The TUI constructs one Deps value at
@@ -39,8 +34,8 @@ import (
 // AppendSystem is the conduit for the "Memory saved: foo.md" notice that the user sees after a
 // successful extraction.
 type Deps struct {
-	MemoryDir     string                  // <wd>/.mewcode/memory/ — project/reference (trailing sep)
-	UserMemoryDir string                  // ~/.mewcode/memory/ — user/feedback (trailing sep); may be "" if $HOME unresolved
+	MemoryDir     string                  // <wd>/.GGCode/memory/ — project/reference (trailing sep)
+	UserMemoryDir string                  // ~/.GGCode/memory/ — user/feedback (trailing sep); may be "" if $HOME unresolved
 	ProjectRoot   string                  // absolute project root
 	Client        llm.Client              // forked extraction agent's LLM client
 	ToolRegistry  *tools.Registry         // parent tool registry (will be filtered)
@@ -57,7 +52,7 @@ type Deps struct {
 // Translated from the TS initExtractMemories closure. Mapping:
 // inFlightExtractions Set → inFlight map[*sync.WaitGroup]struct{}
 // lastMemoryMessageUuid string|undefined → lastMemoryMessageIdx int
-// (MewCode messages have no uuid; cursor is the parent conversation's
+// (GGCode messages have no uuid; cursor is the parent conversation's
 // message-array index at the time the last successful extraction ran)
 // hasLoggedGateFailure / inProgress / turnsSinceLastExtraction → bool/int
 // pendingContext → *pendingExtractionCtx
@@ -136,7 +131,7 @@ func (e *Extractor) runExtraction(ctx context.Context, isTrailingRun bool) error
 		return nil
 	}
 
-	// Throttle: default is 1 (run every turn). MewCode hardcodes 1; trailing runs bypass the throttle
+	// Throttle: default is 1 (run every turn). GGCode hardcodes 1; trailing runs bypass the throttle
 	// since they process already-committed work.
 	if !isTrailingRun {
 		e.turnsSinceLastExtraction++

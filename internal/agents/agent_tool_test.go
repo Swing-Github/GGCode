@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package agents
 
 import (
@@ -10,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/permissions"
-	"mewcode/internal/tools"
+	"GGCode/internal/conversation"
+	"GGCode/internal/permissions"
+	"GGCode/internal/tools"
 )
 
 func TestBuildForkedConversationPreservesThinkingBlocks(t *testing.T) {

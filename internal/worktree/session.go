@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package worktree
 
 import (
@@ -50,7 +45,7 @@ func RestoreWorktreeSession(session *WorktreeSession) {
 
 // sessionFilePath returns the path to the session persistence file.
 func sessionFilePath(repoRoot string) string {
-	return filepath.Join(repoRoot, ".mewcode", "worktree_session.json")
+	return filepath.Join(repoRoot, ".GGCode", "worktree_session.json")
 }
 
 // SaveWorktreeSession persists session state to disk. Pass nil to clear.

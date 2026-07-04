@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package config
 
 import (
@@ -13,7 +8,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"mewcode/internal/hooks"
+	"GGCode/internal/hooks"
 )
 
 var envKeyMap = map[string]string{
@@ -258,9 +253,9 @@ func LoadConfig(path string) (*AppConfig, error) {
 
 	home, _ := os.UserHomeDir()
 	candidates := []string{
-		filepath.Join(home, ".mewcode", "config.yaml"),
-		filepath.Join(wd, ".mewcode", "config.yaml"),
-		filepath.Join(wd, ".mewcode", "config.local.yaml"),
+		filepath.Join(home, ".GGCode", "config.yaml"),
+		filepath.Join(wd, ".GGCode", "config.yaml"),
+		filepath.Join(wd, ".GGCode", "config.local.yaml"),
 	}
 
 	var merged *AppConfig
@@ -280,7 +275,7 @@ func LoadConfig(path string) (*AppConfig, error) {
 	}
 
 	if merged == nil {
-		return nil, &ConfigError{Message: "No config file found. Expected .mewcode/config.yaml in project or ~/.mewcode/config.yaml"}
+		return nil, &ConfigError{Message: "No config file found. Expected .GGCode/config.yaml in project or ~/.GGCode/config.yaml"}
 	}
 
 	if err := validateProviders(merged); err != nil {

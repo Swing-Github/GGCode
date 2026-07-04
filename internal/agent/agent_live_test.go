@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package agent
 
 import (
@@ -14,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/prompt"
-	"mewcode/internal/skills"
-	"mewcode/internal/tools"
+	"GGCode/internal/config"
+	"GGCode/internal/conversation"
+	"GGCode/internal/llm"
+	"GGCode/internal/prompt"
+	"GGCode/internal/skills"
+	"GGCode/internal/tools"
 )
 
 // Live integration tests that hit the real LLM API.
@@ -53,12 +48,12 @@ func loadRealSkills(t *testing.T) (*skills.Catalog, string) {
 	t.Helper()
 	wd, _ := os.Getwd()
 	for wd != "/" {
-		if _, err := os.Stat(filepath.Join(wd, ".mewcode", "skills")); err == nil {
+		if _, err := os.Stat(filepath.Join(wd, ".GGCode", "skills")); err == nil {
 			break
 		}
 		wd = filepath.Dir(wd)
 	}
-	skillsDir := filepath.Join(wd, ".mewcode", "skills")
+	skillsDir := filepath.Join(wd, ".GGCode", "skills")
 	catalog, err := skills.LoadFromDirectory(skillsDir)
 	if err != nil {
 		t.Skipf("Cannot load skills: %v", err)
@@ -266,9 +261,9 @@ func TestLiveSkillCreatorOutputPath(t *testing.T) {
 		t.Skip("skill-creator skill not installed")
 	}
 
-	// Use a temp dir to simulate a project with .mewcode/skills/
+	// Use a temp dir to simulate a project with .GGCode/skills/
 	workDir := t.TempDir()
-	testSkillsDir := filepath.Join(workDir, ".mewcode", "skills")
+	testSkillsDir := filepath.Join(workDir, ".GGCode", "skills")
 	os.MkdirAll(testSkillsDir, 0o755)
 
 	systemPrompt := buildSkillSystemPrompt(testSkillsDir, catalog)
@@ -314,8 +309,8 @@ func TestLiveSkillCreatorOutputPath(t *testing.T) {
 
 		wrongLocation := false
 		for _, f := range allFiles {
-			if strings.Contains(f, "SKILL.md") && !strings.Contains(f, ".mewcode/skills/") {
-				t.Errorf("SKILL.md created at WRONG location: %s (should be under .mewcode/skills/)", f)
+			if strings.Contains(f, "SKILL.md") && !strings.Contains(f, ".GGCode/skills/") {
+				t.Errorf("SKILL.md created at WRONG location: %s (should be under .GGCode/skills/)", f)
 				wrongLocation = true
 			}
 		}
@@ -361,10 +356,10 @@ func TestLiveSimpleChat(t *testing.T) {
 	conv := conversation.NewManager()
 
 	// Simple smoke test: just verify the API works
-	text, _ := liveRound(t, ag, conv, "Reply with exactly: MEWCODE_OK")
+	text, _ := liveRound(t, ag, conv, "Reply with exactly: GGCODE_OK")
 
-	if !strings.Contains(text, "MEWCODE_OK") {
-		t.Errorf("expected MEWCODE_OK in response, got: %s", truncate(text, 200))
+	if !strings.Contains(text, "GGCODE_OK") {
+		t.Errorf("expected GGCODE_OK in response, got: %s", truncate(text, 200))
 	}
 }
 

@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 package teams
 
@@ -10,9 +5,9 @@ import (
 	"context"
 	"strings"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/llm"
-	"mewcode/internal/tools"
+	"GGCode/internal/agent"
+	"GGCode/internal/llm"
+	"GGCode/internal/tools"
 )
 
 // StartInProcessMember registers a teammate on the team and launches its long-running main loop in

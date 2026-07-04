@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package tui
 
 import (
@@ -15,29 +10,29 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/agents"
-	"mewcode/internal/commands"
-	"mewcode/internal/compact"
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
-	"mewcode/internal/filehistory"
-	"mewcode/internal/history"
-	"mewcode/internal/hooks"
-	"mewcode/internal/llm"
-	"mewcode/internal/mcp"
-	"mewcode/internal/memory"
-	"mewcode/internal/memory/extractor"
-	"mewcode/internal/permissions"
-	"mewcode/internal/planfile"
-	"mewcode/internal/prompt"
-	"mewcode/internal/sandbox"
-	"mewcode/internal/session"
-	"mewcode/internal/skills"
-	"mewcode/internal/teams"
-	"mewcode/internal/todo"
-	"mewcode/internal/tools"
-	"mewcode/internal/worktree"
+	"GGCode/internal/agent"
+	"GGCode/internal/agents"
+	"GGCode/internal/commands"
+	"GGCode/internal/compact"
+	"GGCode/internal/config"
+	"GGCode/internal/conversation"
+	"GGCode/internal/filehistory"
+	"GGCode/internal/history"
+	"GGCode/internal/hooks"
+	"GGCode/internal/llm"
+	"GGCode/internal/mcp"
+	"GGCode/internal/memory"
+	"GGCode/internal/memory/extractor"
+	"GGCode/internal/permissions"
+	"GGCode/internal/planfile"
+	"GGCode/internal/prompt"
+	"GGCode/internal/sandbox"
+	"GGCode/internal/session"
+	"GGCode/internal/skills"
+	"GGCode/internal/teams"
+	"GGCode/internal/todo"
+	"GGCode/internal/tools"
+	"GGCode/internal/worktree"
 
 	"github.com/charmbracelet/bubbles/spinner"
 	"github.com/charmbracelet/bubbles/textarea"
@@ -434,7 +429,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		ag.Checker = permissions.NewChecker(
 			pathSandbox,
 			&permissions.RuleEngine{
-				LocalPath: filepath.Join(wd, ".mewcode", "permissions.local.yaml"),
+				LocalPath: filepath.Join(wd, ".GGCode", "permissions.local.yaml"),
 			},
 			permissions.ModeDefault,
 		)
@@ -941,7 +936,7 @@ func (m *Model) buildSkillSection(wd string) string {
 	if len(metas) == 0 {
 		return ""
 	}
-	skillsDir := filepath.Join(wd, ".mewcode", "skills")
+	skillsDir := filepath.Join(wd, ".GGCode", "skills")
 	var sb strings.Builder
 	sb.WriteString("## Available Skills\n\n")
 	sb.WriteString(fmt.Sprintf("Skills are installed at: %s\n", skillsDir))
@@ -1260,7 +1255,7 @@ func (m Model) handleProviderSelect(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		ag.Checker = permissions.NewChecker(
 			pathSandbox2,
 			&permissions.RuleEngine{
-				LocalPath: filepath.Join(wd, ".mewcode", "permissions.local.yaml"),
+				LocalPath: filepath.Join(wd, ".GGCode", "permissions.local.yaml"),
 			},
 			permissions.ModeDefault,
 		)
@@ -1633,7 +1628,7 @@ func scanFiles(prefix string, limit int) []string {
 
 	skipDirs := map[string]bool{
 		".git": true, "node_modules": true, ".venv": true,
-		"__pycache__": true, ".mewcode": true, "vendor": true,
+		"__pycache__": true, ".GGCode": true, "vendor": true,
 	}
 
 	var matches []string
@@ -2082,7 +2077,7 @@ func (m Model) renderPlanApprovalDialog() string {
 	var sb strings.Builder
 
 	header := lipgloss.NewStyle().Foreground(brandPurple).Bold(true).Render(
-		" MewCode has written up a plan and is ready to execute. Would you like to proceed?",
+		" GGCode has written up a plan and is ready to execute. Would you like to proceed?",
 	)
 	sb.WriteString(header)
 	sb.WriteString("\n\n")
@@ -2090,7 +2085,7 @@ func (m Model) renderPlanApprovalDialog() string {
 	options := []string{
 		"Yes, enter YOLO mode (auto-approve all)",
 		"Yes, manually approve edits",
-		"Tell MewCode what to change",
+		"Tell GGCode what to change",
 	}
 
 	for i, opt := range options {
@@ -2866,7 +2861,7 @@ func (m Model) handleAgentEvent(ev agent.AgentEvent) (tea.Model, tea.Cmd) {
 			}
 		}
 		if emitted != nil {
-			// Flush pending assistant text first so order matches MewCode's
+			// Flush pending assistant text first so order matches GGCode's
 			// per-block stream: text → tool result → text → tool result.
 			if m.streamBuf != "" {
 				m.chatMessages = append(m.chatMessages, chatMessage{
@@ -3324,7 +3319,7 @@ func (m Model) renderChatView() string {
 }
 
 func (m Model) renderBanner() string {
-	cat := bannerStyle.Render(` /\_/\    `) + bannerDimStyle.Render("MewCode v0.1.0") + "\n" +
+	cat := bannerStyle.Render(` /\_/\    `) + bannerDimStyle.Render("GGCode v0.1.0") + "\n" +
 		bannerStyle.Render(`( o.o )   `) + bannerDimStyle.Render(m.getModelName()) + "\n" +
 		bannerStyle.Render(` > ^ <    `) + bannerDimStyle.Render(m.getWorkDir())
 	return cat

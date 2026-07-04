@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package memory
 
 import (
@@ -16,13 +11,13 @@ import (
 
 // Manager wraps the dual auto-memory directories (user-level + project-level).
 // It is a thin coordinator: the actual save/load happens via the agent's
-// Write/Read tools (per MewCode's reference architecture). This struct exists
+// Write/Read tools (per GGCode's reference architecture). This struct exists
 // to give the TUI a stable handle for system-prompt building and for the
 // `/memory` slash command (list / clear).
 type Manager struct {
 	projectRoot string
-	userMemDir  string // ~/.mewcode/memory/ — user/feedback type memories
-	memDir      string // <projectRoot>/.mewcode/memory/ — project/reference type memories
+	userMemDir  string // ~/.GGCode/memory/ — user/feedback type memories
+	memDir      string // <projectRoot>/.GGCode/memory/ — project/reference type memories
 }
 
 // NewManager creates a Manager for the given project root. Resolves both

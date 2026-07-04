@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package llm
 
 import (
@@ -13,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"mewcode/internal/config"
-	"mewcode/internal/conversation"
+	"GGCode/internal/config"
+	"GGCode/internal/conversation"
 
 	"github.com/openai/openai-go"
 	"github.com/openai/openai-go/option"
@@ -38,7 +33,7 @@ func newOpenAIClient(cfg *config.ProviderConfig, systemPrompt string) (*openaiCl
 	apiKey := cfg.ResolveAPIKey()
 	if apiKey == "" {
 		return nil, &AuthenticationError{
-			Message: "OpenAI API key not found. Set it in .mewcode/config.yaml or via OPENAI_API_KEY env var.",
+			Message: "OpenAI API key not found. Set it in .GGCode/config.yaml or via OPENAI_API_KEY env var.",
 		}
 	}
 

@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package teams
 
 import (
@@ -13,10 +8,10 @@ import (
 	"sync"
 	"time"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/tools"
+	"GGCode/internal/agent"
+	"GGCode/internal/conversation"
+	"GGCode/internal/llm"
+	"GGCode/internal/tools"
 )
 
 type TeamMode string
@@ -27,11 +22,11 @@ const (
 )
 
 func teamsBaseDir() string {
-	if dir := os.Getenv("MEWCODE_TEAMS_DIR"); dir != "" {
+	if dir := os.Getenv("GGCODE_TEAMS_DIR"); dir != "" {
 		return dir
 	}
 	wd, _ := os.Getwd()
-	return filepath.Join(wd, ".mewcode", "teams")
+	return filepath.Join(wd, ".GGCode", "teams")
 }
 
 type Member struct {

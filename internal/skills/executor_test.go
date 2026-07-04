@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package skills
 
 import (
@@ -11,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/tools"
+	"GGCode/internal/conversation"
+	"GGCode/internal/tools"
 )
 
 // stubHost captures every SkillHost call so tests can verify the executor

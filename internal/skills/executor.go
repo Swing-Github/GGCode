@@ -1,15 +1,10 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package skills
 
 import (
 	"context"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/tools"
+	"GGCode/internal/conversation"
+	"GGCode/internal/tools"
 )
 
 // SkillHost is the slice of Agent state that the Executor needs to drive

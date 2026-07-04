@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package agents
 
 import (
@@ -15,14 +10,14 @@ import (
 	"strings"
 	"time"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/permissions"
-	"mewcode/internal/teams"
-	"mewcode/internal/toolresult"
-	"mewcode/internal/tools"
-	"mewcode/internal/worktree"
+	"GGCode/internal/agent"
+	"GGCode/internal/conversation"
+	"GGCode/internal/llm"
+	"GGCode/internal/permissions"
+	"GGCode/internal/teams"
+	"GGCode/internal/toolresult"
+	"GGCode/internal/tools"
+	"GGCode/internal/worktree"
 )
 
 // sanitizeSlugSegment replaces any character outside [a-zA-Z0-9._-] with '-' and trims redundant

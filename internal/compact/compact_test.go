@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package compact
 
 import (
@@ -10,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/session"
+	"GGCode/internal/conversation"
+	"GGCode/internal/llm"
+	"GGCode/internal/session"
 )
 
 // stubSummaryClient implements llm.Client and streams a fixed <summary> block,

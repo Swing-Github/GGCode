@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package session
 
 import (
@@ -122,7 +117,7 @@ func NewID() string {
 }
 
 func sessionsDir(workDir string) string {
-	return filepath.Join(workDir, ".mewcode", "sessions")
+	return filepath.Join(workDir, ".GGCode", "sessions")
 }
 
 func SessionFilePath(workDir, id string) string {

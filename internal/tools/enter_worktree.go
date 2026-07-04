@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package tools
 
 import (
@@ -11,7 +6,7 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"mewcode/internal/worktree"
+	"GGCode/internal/worktree"
 )
 
 // EnterWorktreeTool creates an isolated git worktree and switches the session into it.

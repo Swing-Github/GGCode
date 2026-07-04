@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package filehistory
 
 import (
@@ -38,7 +33,7 @@ type History struct {
 }
 
 func New(baseDir, sessionID string) *History {
-	dir := filepath.Join(baseDir, ".mewcode", "file-history", sessionID)
+	dir := filepath.Join(baseDir, ".GGCode", "file-history", sessionID)
 	_ = os.MkdirAll(dir, 0o755)
 	return &History{
 		sessionDir:   dir,

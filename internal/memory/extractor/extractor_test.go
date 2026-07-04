@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package extractor
 
 import (
@@ -14,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"mewcode/internal/conversation"
-	"mewcode/internal/llm"
-	"mewcode/internal/memory"
-	"mewcode/internal/tools"
+	"GGCode/internal/conversation"
+	"GGCode/internal/llm"
+	"GGCode/internal/memory"
+	"GGCode/internal/tools"
 )
 
 // --- Mock infrastructure ---
@@ -144,7 +139,7 @@ func TestCountModelVisibleMessagesSince(t *testing.T) {
 
 func TestHasMemoryWritesSince(t *testing.T) {
 	tmp := t.TempDir()
-	memDir := memory.GetAutoMemPath(tmp) // <tmp>/.mewcode/memory/
+	memDir := memory.GetAutoMemPath(tmp) // <tmp>/.GGCode/memory/
 	memFile := memDir + "user_role.md"
 	outsideFile := filepath.Join(tmp, "other.md")
 

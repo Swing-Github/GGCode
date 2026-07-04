@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 package teams
 
@@ -12,9 +7,9 @@ import (
 	"os"
 	"strings"
 
-	"mewcode/internal/agent"
-	"mewcode/internal/llm"
-	"mewcode/internal/tools"
+	"GGCode/internal/agent"
+	"GGCode/internal/llm"
+	"GGCode/internal/tools"
 )
 
 // TeammateSpawnConfig collects every parameter SpawnTeammate needs.
@@ -140,15 +135,15 @@ func (t *Team) recordExternalMember(name, paneID string) {
 }
 
 // BuildTeammateCLI returns the shell command that, when run in a new terminal pane/tab, boots this
-// mewcode binary in teammate mode for the given team/member. The workdir argument controls where
+// GGCode binary in teammate mode for the given team/member. The workdir argument controls where
 // the spawned process runs; passing "" falls back to the lead's current directory so the mailbox
 // path resolves identically. Worktree isolation is the expected use of a non-empty workdir.
 //
-// Output format matches the cmd line parsed by cmd/mewcode/main.go's teammate-mode branch.
+// Output format matches the cmd line parsed by cmd/GGCode/main.go's teammate-mode branch.
 func BuildTeammateCLI(teamName, memberName, workdir string) (string, error) {
 	exe, err := os.Executable()
 	if err != nil {
-		return "", fmt.Errorf("locate mewcode binary: %w", err)
+		return "", fmt.Errorf("locate GGCode binary: %w", err)
 	}
 	if workdir == "" {
 		workdir, _ = os.Getwd()

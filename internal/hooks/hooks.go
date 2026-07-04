@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package hooks
 
 import (
@@ -435,9 +430,9 @@ func runCommand(h Hook, ctx HookContext) HookResult {
 
 	cmd := exec.CommandContext(execCtx, "bash", "-c", h.Action.Command)
 	cmd.Env = append(cmd.Environ(),
-		"MEWCODE_EVENT="+string(ctx.EventName),
-		"MEWCODE_TOOL="+ctx.ToolName,
-		"MEWCODE_FILE_PATH="+ctx.FilePath,
+		"GGCODE_EVENT="+string(ctx.EventName),
+		"GGCODE_TOOL="+ctx.ToolName,
+		"GGCODE_FILE_PATH="+ctx.FilePath,
 	)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout

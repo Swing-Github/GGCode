@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package prompt
 
 import (
@@ -32,7 +27,7 @@ type EnvironmentContext struct {
 }
 
 type BuildOptions struct {
-	// CustomInstructions 是从 MEWCODE.md 等指令文件加载的自定义指令内容
+	// CustomInstructions 是从 GGCODE.md 等指令文件加载的自定义指令内容
 	CustomInstructions string
 	// MemorySection 是从自动记忆中加载的持久记忆内容
 	MemorySection string

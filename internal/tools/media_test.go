@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package tools
 
 import (
@@ -12,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"mewcode/internal/media"
+	"GGCode/internal/media"
 )
 
 // fakeImageProvider returns canned results without any network call.
@@ -58,8 +53,8 @@ func TestGenerateImageTool_SavesFile(t *testing.T) {
 	}
 
 	path := strings.TrimSpace(strings.TrimPrefix(res.Output, "Saved image to "))
-	if filepath.Dir(path) != filepath.Join(dir, ".mewcode", "media") {
-		t.Errorf("file saved to %q, want under %s", path, filepath.Join(dir, ".mewcode", "media"))
+	if filepath.Dir(path) != filepath.Join(dir, ".GGCode", "media") {
+		t.Errorf("file saved to %q, want under %s", path, filepath.Join(dir, ".GGCode", "media"))
 	}
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -86,7 +81,7 @@ func TestGenerateVideoTool_BadNumFrames(t *testing.T) {
 
 func TestGenerateVideoTool_RejectsNonURLInput(t *testing.T) {
 	cases := map[string]string{
-		"local path": ".mewcode/media/ref.png",
+		"local path": ".GGCode/media/ref.png",
 		"data URI":   "data:image/png;base64,iVBORw0KGgoAAAANSU=",
 		"absolute":   "/tmp/ref.png",
 	}

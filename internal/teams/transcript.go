@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package teams
 
 import (
@@ -10,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"mewcode/internal/conversation"
+	"GGCode/internal/conversation"
 )
 
 // transcriptEntry 是序列化到磁盘的单条对话记录。
@@ -94,7 +89,7 @@ func transcriptDir(teamName string) string {
 }
 
 // SaveTranscript 将队友的对话历史持久化到磁盘，用于调试和问题排查。
-// 文件路径为 .mewcode/teams/<team>/transcripts/<agentID>.json。
+// 文件路径为 .GGCode/teams/<team>/transcripts/<agentID>.json。
 func SaveTranscript(teamName, agentID string, conv *conversation.Manager) (string, error) {
 	dir := transcriptDir(teamName)
 	if err := os.MkdirAll(dir, 0o755); err != nil {

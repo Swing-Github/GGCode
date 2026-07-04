@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package permissions
 
 import (
@@ -14,7 +9,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"mewcode/internal/tools"
+	"GGCode/internal/tools"
 )
 
 type DecisionEffect string
@@ -105,9 +100,9 @@ func NewPathSandbox(projectRoot string, extraAllowed ...string) *PathSandbox {
 
 	// 默认受保护路径：防止 Agent 篡改权限配置和 Skill 定义
 	denyWrite := []string{
-		filepath.Join(root, ".mewcode", "config.yaml"),
-		filepath.Join(root, ".mewcode", "permissions.local.yaml"),
-		filepath.Join(root, ".mewcode", "skills"),
+		filepath.Join(root, ".GGCode", "config.yaml"),
+		filepath.Join(root, ".GGCode", "permissions.local.yaml"),
+		filepath.Join(root, ".GGCode", "skills"),
 	}
 
 	return &PathSandbox{allowedRoots: allowed, denyWrite: denyWrite}

@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 package history
 
 import (
@@ -64,7 +59,7 @@ func TestFileCreated(t *testing.T) {
 
 	Append(dir, "test")
 
-	path := filepath.Join(dir, ".mewcode", "prompt_history.jsonl")
+	path := filepath.Join(dir, ".GGCode", "prompt_history.jsonl")
 	if _, err := os.Stat(path); os.IsNotExist(err) {
 		t.Fatal("history file was not created")
 	}

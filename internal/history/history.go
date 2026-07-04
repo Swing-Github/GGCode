@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 package history
 
@@ -22,7 +17,7 @@ type entry struct {
 }
 
 func historyFilePath(dir string) string {
-	return filepath.Join(dir, ".mewcode", "prompt_history.jsonl")
+	return filepath.Join(dir, ".GGCode", "prompt_history.jsonl")
 }
 
 func Load(dir string) []string {

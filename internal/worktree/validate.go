@@ -1,8 +1,3 @@
-// 来源：公众号@小林coding
-// 后端八股网站：xiaolincoding.com
-// Agent网站：xiaolinnote.com
-// 简历模版：jianli.xiaolinnote.com
-
 
 package worktree
 
@@ -19,7 +14,7 @@ const MaxWorktreeSlugLength = 64
 var validWorktreeSlugSegment = regexp.MustCompile(`^[a-zA-Z0-9._-]+$`)
 
 // ValidateWorktreeSlug validates a worktree slug to prevent path traversal and directory escape.
-// The slug is joined into `.mewcode/worktrees/<slug>` via filepath.Join, which normalizes `.`
+// The slug is joined into `.GGCode/worktrees/<slug>` via filepath.Join, which normalizes `.`
 // segments — so `./././target` would escape the worktrees directory. Similarly, an absolute path
 // (leading `/` or `C:\`) would discard the prefix entirely.
 //
@@ -61,7 +56,7 @@ func ValidateWorktreeSlug(slug string) error {
 // unsafe:
 // git refs: `worktree-user` (file) vs `worktree-user/feature` (needs dir)
 // is a D/F conflict that git rejects.
-// directory: `.mewcode/worktrees/user/feature/` lives inside the `user`
+// directory: `.GGCode/worktrees/user/feature/` lives inside the `user`
 // worktree; `git worktree remove` on the parent deletes children with
 // uncommitted work.
 //
