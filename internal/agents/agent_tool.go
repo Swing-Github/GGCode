@@ -635,6 +635,14 @@ func (t *AgentTool) runAsTeammate(
 	}
 
 	subRegistry := FilterToolsForAgent(t.Registry, spec.Tools, spec.DisallowedTools, false)
+	// 替换 SendMessageTool 为队友专用的独立实例。
+	// 主 Agent 的 SendMessageTool.SenderName 是 "lead"，但队友需要以自己名字发送。
+	// FilterToolsForAgent 共享同一指针，直接改会污染主 Agent。这里新建一个实例，
+	// 与外部进程路径（runTeammate）的做法一致。
+	subRegistry.Register(&teams.SendMessageTool{
+		TeamMgr:    t.TeamMgr,
+		SenderName: memberName,
+	})
 	client := t.selectClient(spec.Model, modelOverride)
 
 	var otherMembers []string
